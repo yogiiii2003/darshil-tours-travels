@@ -4,7 +4,7 @@
 
 A fast, animated, mobile-first website for a Lonavala tours & travels business.
 Built with Next.js (static export), Tailwind CSS, GSAP, Motion and Lenis.
-Hosted on Netlify (free). To update it: `npm run build`, then drag the `out` folder onto the project's **Deploys** page.
+Hosted on Netlify (free), **connected to this GitHub repo: every push to `main` rebuilds and publishes the site automatically** (about 1–3 minutes). Build settings and the EmailJS keys are in `netlify.toml`.
 
 ---
 
@@ -92,34 +92,18 @@ Ready-made email design to paste into EmailJS: [`docs/emailjs-template.html`](do
 
 ---
 
-## 5. Put it online (free, Netlify)
+## 5. Put it online (free, Netlify, automatic)
 
-The `out/` folder is the complete website. Booking emails keep working wherever it's hosted,
-because the EmailJS keys are built into these files.
+The site is live at **https://darshil-tours.netlify.app** and the Netlify project is **linked to this GitHub repository**.
 
-**First time**
-1. Run `npm run build`. This makes a fresh `out/` folder.
-2. Open https://app.netlify.com and **sign up free** (Google or email). Do this first, so the site is
-   saved to your account.
-3. Open **Add new project → Deploy manually** (or go to https://app.netlify.com/drop) and **drag the `out` folder**
-   onto the page. In about 30 seconds the site is live at an address like `random-name-123.netlify.app`.
-4. Rename it: **Project configuration → Change project name** → e.g. `darshil-tours`
-   → the address becomes `https://darshil-tours.netlify.app`.
-5. Put that address in `siteUrl` in `config/business.ts`, run `npm run build` again and upload once more
-   (step 6). Google and link previews use this address.
+**To update the website:** change the code, commit, and **push to `main`**. Netlify builds (`npm run build`) and
+publishes the `out` folder by itself in about 1–3 minutes. If a build fails, the previous version stays live. Check
+**Deploys** in Netlify for the log.
 
-**Every update after that**
-6. Make the change, run `npm run build`, then in Netlify open your project → **Deploys** and drag the
-   new `out` folder onto the box at the bottom. The old version is replaced and the address stays the same.
-
-**Check after each upload:** open the site on your phone and send one test booking (it uses 1 of the
-200 free EmailJS emails a month).
-
-Notes
-- Hosting stays free on Netlify's free plan. A custom `.com`/`.in` domain is optional and is the only paid part.
+- Build settings, the Node version and the 3 EmailJS values are in **`netlify.toml`**. They're public by design (they ship in
+  the website's JavaScript anyway). If the EmailJS account changes, edit them there **and** in `.env.local`.
+- Drag-and-drop of `out` still works as a backup, but normally you don't need it anymore.
 - Vercel's free plan is for **non-commercial** use only, so it isn't suitable for this business site.
-- If you ever connect Netlify to GitHub instead of drag-and-drop, add the 3 `NEXT_PUBLIC_EMAILJS_*`
-  values in **Project configuration → Environment variables**. `.env.local` is never uploaded to GitHub.
 
 ---
 
