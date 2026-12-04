@@ -43,8 +43,7 @@ export const business = {
 
   hours: "Open 24×7",
 
-  /** Sightseeing "starting from" price in ₹ — set to null to hide it */
-  startingPrice: 599 as number | null,
+  /* Package prices live in data/packages.ts */
 
   /** Trust numbers (only show real numbers) */
   tripsCompleted: "50+",

@@ -63,7 +63,7 @@ export function TripBuilder() {
           className="flex aspect-[3/4] flex-col items-center justify-center gap-3 rounded-[24px] border-2 border-dashed border-forest-900/20 p-4 text-center font-semibold text-forest-800 transition hover:border-marigold-500 hover:bg-marigold-500/10"
         >
           <Wand2 className="h-7 w-7" />
-          {picked.length === places.length ? "Clear all" : "Select all 9"}
+          {picked.length === places.length ? "Clear all" : `Select all ${places.length}`}
         </button>
       </div>
 

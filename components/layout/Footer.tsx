@@ -44,7 +44,7 @@ export function Footer() {
             <LogoCard className="w-60 sm:w-64" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-cream/60">{business.description}</p>
             <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs text-cream/70">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" /> Free pickup in Lonavala · Open 24×7
+              <span className="h-2 w-2 rounded-full bg-emerald-400" /> Advance booking available · Open 24×7
             </div>
           </div>
 

@@ -23,7 +23,7 @@ npm run build
 
 ---
 
-## 2. Change business details (name, phone, tagline, price…)
+## 2. Change business details (name, phone, tagline…)
 
 Everything lives in **one file: `config/business.ts`**
 
@@ -34,7 +34,6 @@ Everything lives in **one file: `config/business.ts`**
 | Phone / WhatsApp | `phoneDisplay`, `phone`, `whatsapp` |
 | Email | `email` (leave `""` to hide it everywhere) |
 | Address | `address`, `mapQuery` |
-| "Starting from ₹599" | `startingPrice` (set to `null` to hide) |
 | Trips done | `tripsCompleted` |
 | Website address | `siteUrl` — **replace `https://example.com` after buying a domain** |
 
@@ -42,7 +41,8 @@ Other content you can edit:
 
 | File | What's inside |
 |---|---|
-| `data/places.ts` | The 9 sightseeing places (text, tips, best time…) |
+| `data/packages.ts` | **Sightseeing packages: names, hours, places and prices** (Sedan / SUV / Bus) + the "Good to know" notes. Change a price here and it updates everywhere: cards, place pages, booking form, email and WhatsApp |
+| `data/places.ts` | The sightseeing places that have their own page (text, tips, best time…). Places off the town loop (like Dinosaur Park) have no map position |
 | `data/extras.ts` | Nearby places (Karla Caves, Lohagad…) |
 | `data/services.ts` | The 6 services |
 | `data/fleet.ts` | Vehicle types |
@@ -77,7 +77,7 @@ This creates the menu-bar logo, the footer logo and every favicon size automatic
 3. If you replaced a free (Creative Commons) photo with your own, remove its line from
    `assets/photos/credits.json` so it no longer shows on the Photo credits page.
 
-Folders: `hero/` (big homepage photo), `places/` (the 9 places), `nearby/` (extra places).
+Folders: `hero/` (big homepage photo), `places/` (one photo per place page), `nearby/` (extra places).
 
 ---
 
@@ -134,4 +134,4 @@ Expect the site to appear in Google within a few days to a couple of weeks. Rank
 - [ ] Swap placeholder photos with your own (especially the Wax Museum photo)
 - [ ] Add 5–10 real reviews in `data/reviews.ts`
 - [ ] Set up EmailJS (section 4 → `docs/EMAILJS-SETUP.md`)
-- [ ] Confirm the "Starting from ₹599" price
+- [ ] Keep package prices in `data/packages.ts` up to date

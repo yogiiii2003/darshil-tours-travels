@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { business } from "@/config/business";
+import { getPackage, packageIds, priceFor, tierForVehicle, vehicleTiers, type PackageId } from "@/data/packages";
+import { suggestVehicle } from "@/data/fleet";
 
 export const tripTypes = [
   { id: "sightseeing", label: "Local Sightseeing", hint: "Lonavala & Khandala places" },
@@ -25,12 +27,16 @@ export const airports = [
 
 export const vehicleOptions = ["Help me choose", "Sedan", "SUV / MUV", "Innova / Crysta", "Tempo Traveller", "AC Bus"] as const;
 
+/** Sightseeing plan: one of the packages in data/packages.ts, or "custom" (pick your own places) */
+export type Plan = PackageId | "custom";
+export const planIds = [...packageIds, "custom"] as [Plan, ...Plan[]];
+
 const phoneRegex = /^(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}$/;
 
 export const bookingSchema = z
   .object({
     tripType: z.enum(tripTypes.map((t) => t.id) as [TripType, ...TripType[]]),
-    plan: z.enum(["classic", "custom"]),
+    plan: z.enum(planIds),
     places: z.array(z.string()),
     extras: z.array(z.string()),
     airportDirection: z.enum(["pickup", "drop"]),
@@ -61,7 +67,7 @@ export function conditionalErrors(v: Booking): { path: keyof Booking; message: s
   const errs: { path: keyof Booking; message: string }[] = [];
   if (needsDrop(v.tripType) && v.drop.trim().length < 2) errs.push({ path: "drop", message: "Where are you going?" });
   if (v.tripType === "sightseeing" && v.plan === "custom" && v.places.length === 0 && v.extras.length === 0)
-    errs.push({ path: "places", message: "Pick at least one place — or choose the Classic Day" });
+    errs.push({ path: "places", message: "Pick at least one place, or choose a package" });
   if (v.tripType === "airport" && !v.airport) errs.push({ path: "airport", message: "Which airport or station?" });
   return errs;
 }
@@ -74,7 +80,7 @@ export const stepFields: (keyof Booking)[][] = [
 
 export const bookingDefaults: Booking = {
   tripType: "sightseeing",
-  plan: "classic",
+  plan: "full",
   places: [],
   extras: [],
   airportDirection: "pickup",
@@ -95,6 +101,26 @@ export const bookingDefaults: Booking = {
   company: "",
 };
 
+/**
+ * Package price for the chosen vehicle, e.g. "Sedan ₹2,550" or "Bus ₹4,500–6,000".
+ * "Help me choose" uses the vehicle we'd suggest for the group size.
+ * Returns "" when there's no fixed package price (custom plan, Innova, other trips).
+ */
+export function packageFare(b: Pick<Booking, "tripType" | "plan" | "vehicle" | "passengers">) {
+  const pkg = b.tripType === "sightseeing" ? getPackage(b.plan) : undefined;
+  if (!pkg) return "";
+  const tier = tierForVehicle(b.vehicle === vehicleOptions[0] ? suggestVehicle(b.passengers).id : b.vehicle);
+  if (!tier) return "";
+  return `${vehicleTiers.find((t) => t.id === tier)!.label} ${priceFor(pkg, tier)}`;
+}
+
+/** "Deluxe Sightseeing · 6 hours · Sedan ₹2,550" or "Custom places" */
+export function planLabel(b: Pick<Booking, "tripType" | "plan" | "vehicle" | "passengers">) {
+  const pkg = getPackage(b.plan);
+  if (!pkg) return "Custom places";
+  return [pkg.name, pkg.duration, packageFare(b)].filter(Boolean).join(" · ");
+}
+
 const fmtDate = (d: string) =>
   d ? new Date(d + "T00:00:00").toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : "";
 
@@ -102,7 +128,7 @@ const fmtDate = (d: string) =>
 export function bookingLines(b: Booking, placeName: (slug: string) => string, extraName: (slug: string) => string) {
   const lines: [string, string][] = [["Trip", tripLabel(b.tripType)]];
   if (b.tripType === "sightseeing") {
-    lines.push(["Plan", b.plan === "classic" ? "Classic Lonavala Day — all 9 places" : "Custom places"]);
+    lines.push([b.plan === "custom" ? "Plan" : "Package", planLabel(b)]);
     if (b.plan === "custom" && b.places.length) lines.push(["Places", b.places.map(placeName).join(", ")]);
   }
   if (b.extras.length) lines.push(["Extra places", b.extras.map(extraName).join(", ")]);
@@ -142,7 +168,7 @@ export function emailParams(b: Booking, lines: [string, string][], placeName: (s
     customer_call: `tel:+91${digits}`,
     contact_via: b.contactVia === "whatsapp" ? "WhatsApp" : "Phone call",
     trip_type: tripLabel(b.tripType),
-    plan: b.tripType === "sightseeing" ? (b.plan === "classic" ? "Classic Lonavala Day (all 9 places)" : "Custom places") : "",
+    plan: b.tripType === "sightseeing" ? planLabel(b) : "",
     places: b.tripType === "sightseeing" && b.plan === "custom" ? b.places.map(placeName).join(", ") : "",
     extras: b.extras.map(extraName).join(", "),
     airport: b.tripType === "airport" && b.airport ? `${b.airportDirection === "pickup" ? "Pickup from" : "Drop to"} ${b.airport}` : "",

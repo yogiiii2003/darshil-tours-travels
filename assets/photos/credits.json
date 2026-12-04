@@ -84,13 +84,6 @@
     "source": "https://commons.wikimedia.org/wiki/File:Bhaja_Caves_Entrance_Side_View.jpg"
   },
   {
-    "image": "lions-point",
-    "title": "Lion's point lonavala.jpg",
-    "author": "Nikhil.m.sharma",
-    "license": "CC BY-SA 4.0",
-    "source": "https://commons.wikimedia.org/wiki/File:Lion%27s_point_lonavala.jpg"
-  },
-  {
     "image": "pawna-lake",
     "title": "Pavana lake lonavala.jpg",
     "author": "Vatsalbhawsinka",
@@ -103,5 +96,19 @@
     "author": "Suresh Shinde",
     "license": "CC0 1.0",
     "source": "https://wordpress.org/photos/photo/4326315be4/"
+  },
+  {
+    "image": "lions-point",
+    "title": "Lions Point - India.jpg",
+    "author": "Heath Cajandig",
+    "license": "CC BY 2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Lions_Point_-_India.jpg"
+  },
+  {
+    "image": "dinosaur-park",
+    "title": "Dinosaur and Fossil Park.jpg (Indroda, Gandhinagar — representative photo)",
+    "author": "FabSubeject",
+    "license": "CC BY-SA 3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Dinosaur_and_Fossil_Park.jpg"
   }
 ]

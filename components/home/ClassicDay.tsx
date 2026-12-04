@@ -1,18 +1,12 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Check, Clock3, X, ArrowUpRight, Sparkles } from "lucide-react";
+import { Check, ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { places, mapStart } from "@/data/places";
-import { business } from "@/config/business";
+import { routePlaces as places, mapStart } from "@/data/places";
 import { SectionHeading } from "@/components/ui/Bits";
-import { Reveal } from "@/components/ui/Motion";
-import { Button } from "@/components/ui/Button";
 import { TLink } from "@/components/ui/TLink";
-import { bookingHref, cn } from "@/lib/utils";
-
-const included = ["Fuel", "Driver allowance", "AC", "Free pickup in Lonavala & Khandala", "Driver as local guide"];
-const excluded = ["Toll & parking (if any)", "Entry tickets & boating", "Food & snacks"];
+import { cn } from "@/lib/utils";
 
 /* Smooth curve between two points */
 const curve = (a: { x: number; y: number }, b: { x: number; y: number }, bend = 0.22) => {
@@ -60,74 +54,18 @@ export function ClassicDay({ showHeading = true }: { showHeading?: boolean }) {
   );
 
   return (
-    <section ref={root} className="relative bg-sand py-24 sm:py-32" id="classic-day">
+    <section ref={root} className="relative bg-sand py-24 sm:py-32" id="places-map">
       <div className="container-x">
         {showHeading && (
           <SectionHeading
-            eyebrow="Our signature plan"
-            title={"The Classic Lonavala Day,\n*mapped* for you."}
-            intro="A smart loop through all nine favourites, planned to dodge the crowds and end with the sunset. Your driver adjusts the order for traffic and weather."
+            eyebrow="Places guide"
+            title={"Lonavala's favourites,\n*mapped* for you."}
+            intro="See how the lakes, viewpoints and temples sit along the hills. Your driver picks the best order for traffic and weather."
           />
         )}
 
-        {/* Plan card */}
-        <Reveal className="mt-14">
-          <div className="relative overflow-hidden rounded-[32px] bg-forest-900 p-7 text-cream sm:p-10">
-            <div className="pointer-events-none absolute -right-20 -top-24 h-72 w-72 rounded-full bg-marigold-500/25 blur-3xl" />
-            <div className="relative grid gap-10 lg:grid-cols-[1.1fr_1fr_auto] lg:items-center">
-              <div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-marigold-500/15 px-3 py-1 text-xs font-semibold text-marigold-300">
-                  <Sparkles className="h-3.5 w-3.5" /> Most booked
-                </span>
-                <h3 className="mt-4 text-3xl font-medium sm:text-4xl">Classic Lonavala Day</h3>
-                <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-cream/75">
-                  <span className="flex items-center gap-2">
-                    <Clock3 className="h-4 w-4 text-marigold-400" /> 4–5 hours
-                  </span>
-                  <span>9 places</span>
-                  <span>Fully customisable</span>
-                </div>
-              </div>
-              <div className="grid gap-6 sm:grid-cols-2">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-cream/50">Included</p>
-                  <ul className="mt-3 space-y-1.5 text-sm">
-                    {included.map((t) => (
-                      <li key={t} className="flex gap-2">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" /> {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-cream/50">Paid separately</p>
-                  <ul className="mt-3 space-y-1.5 text-sm text-cream/70">
-                    {excluded.map((t) => (
-                      <li key={t} className="flex gap-2">
-                        <X className="mt-0.5 h-4 w-4 shrink-0 text-cream/40" /> {t}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <div className="flex flex-col gap-3 lg:items-end lg:text-right">
-                {business.startingPrice && (
-                  <p>
-                    <span className="block text-xs uppercase tracking-wider text-cream/50">Starting from</span>
-                    <span className="font-display text-5xl text-marigold-400">₹{business.startingPrice}</span>
-                  </p>
-                )}
-                <p className="text-xs text-cream/50">Fare varies by vehicle, season & holidays</p>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  <Button href={bookingHref({ trip: "sightseeing", plan: "classic" })}>Book this plan</Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
         {/* Map + stops */}
-        <div className="mt-16 grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+        <div className={cn("grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16", showHeading && "mt-14")}>
           <div className="lg:sticky lg:top-24 lg:h-[calc(100vh-8rem)] lg:self-start">
             <div data-map className="relative h-full min-h-[420px] overflow-hidden rounded-[32px] bg-cream shadow-[0_30px_80px_-40px_rgba(16,57,42,0.45)]">
               <RouteMap active={active} />
@@ -180,7 +118,7 @@ export function ClassicDay({ showHeading = true }: { showHeading?: boolean }) {
 /* ------------------------------------------------------------------ */
 function RouteMap({ active }: { active: number }) {
   return (
-    <svg viewBox="0 0 640 720" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrated route map of the Classic Lonavala Day">
+    <svg viewBox="0 0 640 720" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustrated map of Lonavala and Khandala sightseeing places">
       <defs>
         <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
           <circle cx="2" cy="2" r="1.2" fill="#174a37" opacity="0.12" />

@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
  * - LogoCard: the whole logo on a white card, for dark backgrounds
  * - LogoIcon: the "D" + sun icon (same art as the favicon)
  */
-const NAV_W = 320, NAV_H = 143; // logo-nav ratio 1560×698
-const FULL_W = 480, FULL_H = 246; // logo-full ratio 1571×805
+const NAV_W = 320, NAV_H = 139; // logo-nav ratio 1576×684
+const FULL_W = 480, FULL_H = 257; // logo-full ratio 1560×836
 
 /** Menu-bar logo. `light` = it sits on a dark/photo background, so it gets a white card behind it. */
 export function Logo({ className, light = false }: { className?: string; light?: boolean }) {
@@ -35,7 +35,7 @@ export function Logo({ className, light = false }: { className?: string; light?:
   );
 }
 
-/** Whole logo (with "Explore • Travel • Discover") on a white card. Width comes from className. */
+/** Whole logo (with "Explore • Travel • Discover" and "LONAVALA") on a white card. Width comes from className. */
 export function LogoCard({ className, priority = false }: { className?: string; priority?: boolean }) {
   return (
     <span className={cn("block rounded-[24px] bg-white px-4 py-3 shadow-[0_20px_50px_-25px_rgba(0,0,0,0.6)]", className)}>

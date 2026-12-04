@@ -1,6 +1,7 @@
 /**
- * The 9 sightseeing places of the Classic Lonavala Day.
- * `order` = stop number on the classic route; `map` = position on the illustrated route map (not to scale).
+ * The sightseeing places that have their own page (/places/<slug>/).
+ * `order` = stop number on the usual route; `map` = position on the illustrated route map (not to scale).
+ * Places outside the town loop (e.g. Dinosaur Park) have no `map`; they set `area` instead and stay off the route map.
  * Photo = assets/photos/places/<slug>.jpg  (run `npm run images` after replacing).
  */
 
@@ -18,7 +19,9 @@ export type Place = {
   idealFor: string;
   tip: string;
   image: string;
-  map: { x: number; y: number };
+  map?: { x: number; y: number };
+  /** For places off the town loop, shown instead of "Stop N", e.g. "Near Pawna Lake" */
+  area?: string;
 };
 
 export const places: Place[] = [
@@ -175,9 +178,28 @@ export const places: Place[] = [
     map: { x: 290, y: 590 },
   },
   {
+    slug: "lions-point",
+    name: "Lions Point",
+    order: 9,
+    kind: "Valley viewpoint",
+    tagline: "Waterfalls across the valley",
+    short: "A wide valley viewpoint on the Aamby Valley road, famous for monsoon clouds and waterfalls on the cliffs opposite.",
+    about: [
+      "Lions Point sits on the road to Aamby Valley, about 12 km from Lonavala, past Bhushi Dam. From the edge, the valley opens wide, with green ridges rolling away to the horizon.",
+      "In the monsoon, clouds drift through the valley and small waterfalls stream down the cliffs opposite. On clear evenings it's a lovely sunset spot, and the roadside stalls serve hot corn and chai.",
+    ],
+    highlights: ["Wide valley & ridge views", "Monsoon waterfalls on the cliffs", "Clouds drifting below you", "Roadside corn & chai stalls"],
+    bestTime: "June to September, or clear winter evenings",
+    timeToSpend: "30–45 min",
+    idealFor: "Couples, families, photographers",
+    tip: "In the rains, mist can hide the view for a few minutes, so wait it out. Steps get slippery, and keep snacks away from the monkeys.",
+    image: "places/lions-point",
+    map: { x: 180, y: 655 },
+  },
+  {
     slug: "sunset-point",
     name: "Sunset Point",
-    order: 9,
+    order: 10,
     kind: "Viewpoint",
     tagline: "End the day in gold",
     short: "Watch the sun sink behind layered Sahyadri ridges — the golden finale of your tour.",
@@ -191,9 +213,31 @@ export const places: Place[] = [
     idealFor: "Couples, families, photographers",
     tip: "October to February gives the clearest, most colourful sunsets.",
     image: "places/sunset-point",
-    map: { x: 175, y: 640 },
+    map: { x: 85, y: 565 },
+  },
+  {
+    slug: "dinosaur-park",
+    name: "Dinosaur Park",
+    order: 11,
+    area: "Near Pawna Lake",
+    kind: "Theme park",
+    tagline: "Walk among giants",
+    short: "Life-size dinosaurs that move and roar, spread across a big park near Pawna Lake. A huge hit with kids.",
+    about: [
+      "Dinosaur Park, at Rainbow Land near Aundholi, is about 10 km from Lonavala on the way to Pawna Lake. More than 30 life-size dinosaur models stand across the grounds, and many of them move and roar as you walk past.",
+      "Kids love it, and grown-ups enjoy the photo spots too. Some tickets also include small extra attractions like a mirror maze. It pairs well with Lohagad Fort, Bhaja Caves and Pawna Lake, which is why it's part of our Super Deluxe and Premium Deluxe packages.",
+    ],
+    highlights: ["30+ life-size dinosaurs", "Models that move & roar", "Great for kids & families", "Easy add-on to Pawna & Lohagad"],
+    bestTime: "Morning or late afternoon",
+    timeToSpend: "60–90 min",
+    idealFor: "Kids, families, groups",
+    tip: "Entry tickets are paid at the park, and there's a fair bit of walking, so wear comfortable shoes.",
+    image: "places/dinosaur-park",
   },
 ];
+
+/** Places on the town loop, drawn on the illustrated route map */
+export const routePlaces = places.filter((p): p is Place & { map: { x: number; y: number } } => !!p.map);
 
 export const getPlace = (slug: string) => places.find((p) => p.slug === slug);
 

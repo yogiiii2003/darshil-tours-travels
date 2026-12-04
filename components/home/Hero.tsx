@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { motion } from "motion/react";
-import { CalendarDays, MapPin, Minus, Plus, Search, ShieldCheck, Clock3, Languages, Fuel } from "lucide-react";
+import { CalendarDays, CalendarCheck, MapPin, Minus, Plus, Search, Clock3, Languages, Fuel } from "lucide-react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { Photo } from "@/components/ui/Photo";
 import { SplitText, Magnetic } from "@/components/ui/Motion";
@@ -11,6 +11,7 @@ import { WhatsAppIcon } from "@/components/ui/Bits";
 import { usePageTransition } from "@/components/layout/Providers";
 import { business, links } from "@/config/business";
 import { bookingHref, cn, taglineForSplit } from "@/lib/utils";
+import { packagesFrom } from "@/data/packages";
 import { useIntroDelay } from "@/lib/hooks";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -19,7 +20,7 @@ const chips = [
   { icon: Fuel, label: "Fuel, driver & AC included" },
   { icon: Clock3, label: business.hours },
   { icon: Languages, label: `${business.driverLanguages.join(" & ")} speaking drivers` },
-  { icon: ShieldCheck, label: "Free pickup in Lonavala" },
+  { icon: CalendarCheck, label: "Advance booking available" },
 ];
 
 export function Hero() {
@@ -96,7 +97,7 @@ export function Hero() {
               className="mt-7 max-w-xl text-base leading-relaxed text-cream/80 sm:text-lg"
             >
               Lonavala & Khandala sightseeing, airport transfers and road trips across India — in clean AC cars with local drivers who know
-              every bend. <span className="font-semibold text-cream">Free pickup. Open 24×7.</span>
+              every bend. <span className="font-semibold text-cream">Advance booking available. Open 24×7.</span>
             </motion.p>
 
             <motion.div
@@ -195,12 +196,14 @@ function QuickBook({ delay, ready }: { delay: number; ready: boolean }) {
         e.preventDefault();
         navigate(bookingHref({ trip: tab, pickup, date, pax }));
       }}
-      className="glass relative w-full max-w-md rounded-[28px] p-5 shadow-2xl shadow-forest-950/40 sm:p-6 lg:justify-self-end"
+      className="glass-card relative w-full max-w-md overflow-hidden rounded-[28px] p-5 sm:p-6 lg:justify-self-end"
     >
-      <p className="font-display text-xl">Where to next?</p>
-      <p className="mt-1 text-sm text-cream/60">Get a quick quote on call or WhatsApp.</p>
+      {/* soft light sweep across the glass */}
+      <span className="pointer-events-none absolute -right-20 -top-24 h-56 w-56 rounded-full bg-marigold-400/20 blur-3xl" aria-hidden />
+      <p className="relative font-display text-xl">Where to next?</p>
+      <p className="relative mt-1 text-sm text-cream/70">Get a quick quote on call or WhatsApp.</p>
 
-      <div className="mt-5 grid grid-cols-4 gap-1 rounded-2xl bg-forest-950/40 p-1" role="tablist">
+      <div className="relative mt-5 grid grid-cols-4 gap-1 rounded-2xl border border-white/10 bg-forest-950/45 p-1" role="tablist">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -216,8 +219,8 @@ function QuickBook({ delay, ready }: { delay: number; ready: boolean }) {
         ))}
       </div>
 
-      <div className="mt-4 space-y-3">
-        <label className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 transition focus-within:bg-white/15 focus-within:ring-2 focus-within:ring-marigold-400/60">
+      <div className="relative mt-4 space-y-3">
+        <label className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.08] px-4 py-3 transition focus-within:bg-white/15 focus-within:ring-2 focus-within:ring-marigold-400/60">
           <MapPin className="h-5 w-5 shrink-0 text-marigold-400" />
           <span className="flex-1">
             <span className="block text-[0.65rem] font-semibold uppercase tracking-wider text-cream/50">{tab === "airport" ? "Airport or address" : "Pickup location"}</span>
@@ -230,14 +233,14 @@ function QuickBook({ delay, ready }: { delay: number; ready: boolean }) {
           </span>
         </label>
         <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
-          <label className="flex items-center gap-3 rounded-2xl bg-white/10 px-4 py-3 transition focus-within:bg-white/15 focus-within:ring-2 focus-within:ring-marigold-400/60">
+          <label className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.08] px-4 py-3 transition focus-within:bg-white/15 focus-within:ring-2 focus-within:ring-marigold-400/60">
             <CalendarDays className="h-5 w-5 shrink-0 text-marigold-400" />
             <span className="min-w-0 flex-1">
               <span className="block text-[0.65rem] font-semibold uppercase tracking-wider text-cream/50">Date</span>
               <input type="date" min={today} value={date} onChange={(e) => setDate(e.target.value)} className="w-full bg-transparent text-[0.95rem] text-cream [color-scheme:dark] focus:outline-none" />
             </span>
           </label>
-          <div className="flex flex-col justify-center rounded-2xl bg-white/10 px-3 py-2">
+          <div className="flex flex-col justify-center rounded-2xl border border-white/10 bg-white/[0.08] px-3 py-2">
             <span className="text-center text-[0.65rem] font-semibold uppercase tracking-wider text-cream/50">Guests</span>
             <div className="mt-1 flex items-center gap-2">
               <button type="button" aria-label="Fewer guests" onClick={() => setPax((p) => Math.max(1, p - 1))} className="grid h-7 w-7 place-items-center rounded-full bg-white/10 hover:bg-white/20">
@@ -254,14 +257,12 @@ function QuickBook({ delay, ready }: { delay: number; ready: boolean }) {
         </div>
       </div>
 
-      <button type="submit" className="group mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-marigold-500 font-semibold text-forest-950 transition hover:bg-marigold-400 active:scale-[0.98]">
+      <button type="submit" className="group relative mt-5 flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-marigold-500 font-semibold text-forest-950 shadow-[0_12px_30px_-12px_rgba(246,168,35,0.8)] transition hover:bg-marigold-400 active:scale-[0.98]">
         <Search className="h-5 w-5 transition-transform group-hover:rotate-12" /> Continue booking
       </button>
-      {business.startingPrice && (
-        <p className="mt-3 text-center text-xs text-cream/60">
-          Sightseeing from <span className="font-semibold text-marigold-300">₹{business.startingPrice}</span> · Free pickup
-        </p>
-      )}
+      <p className="relative mt-3 text-center text-xs text-cream/70">
+        Sightseeing packages from <span className="font-semibold text-marigold-300">{packagesFrom}</span> · Toll &amp; parking included
+      </p>
     </motion.form>
   );
 }

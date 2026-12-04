@@ -10,9 +10,10 @@ import {
   Clock3, Minus, Plus, User, Phone, Mail, MessageSquareText, LoaderCircle, PlaneLanding, Navigation, CarFront, type LucideIcon,
 } from "lucide-react";
 import {
-  airports, bookingDefaults, bookingLines, bookingSchema, conditionalErrors, emailParams, needsDrop, needsReturn, stepFields, tripLabel, tripTypes,
+  airports, bookingDefaults, bookingLines, bookingSchema, conditionalErrors, emailParams, needsDrop, needsReturn, packageFare, stepFields, tripLabel, tripTypes,
   vehicleOptions, whatsappMessage, type Booking, type TripType,
 } from "@/lib/booking";
+import { getPackage, includedExtras, inr, packages, stopCount } from "@/data/packages";
 import { places, getPlace } from "@/data/places";
 import { extras } from "@/data/extras";
 import { fleet, suggestVehicle } from "@/data/fleet";
@@ -61,7 +62,8 @@ export function BookingForm() {
     if (extrasParam.length) setValue("extras", extrasParam);
     const plan = params.get("plan");
     if (plan === "custom" || placesParam.length || extrasParam.length) setValue("plan", "custom");
-    if (plan === "classic") setValue("plan", "classic");
+    const pkg = getPackage(plan === "classic" ? "full" : (plan ?? "")); // "classic" = old links
+    if (pkg) setValue("plan", pkg.id);
     if ((placesParam.length || extrasParam.length || plan) && !trip) setValue("tripType", "sightseeing");
     const map: [string, keyof Booking][] = [["pickup", "pickup"], ["drop", "drop"], ["date", "date"]];
     map.forEach(([k, f]) => params.get(k) && setValue(f, params.get(k)!));
@@ -73,6 +75,7 @@ export function BookingForm() {
 
   const v = watch();
   const suggested = useMemo(() => suggestVehicle(v.passengers), [v.passengers]);
+  const inPackage = v.tripType === "sightseeing" ? includedExtras(v.plan) : [];
   const today = new Date().toISOString().split("T")[0];
 
   const go = (to: number) => {
@@ -226,17 +229,19 @@ export function BookingForm() {
                     {(v.tripType === "sightseeing" || v.tripType === "custom") && (
                       <motion.div key="sight" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12 }} className="space-y-6">
                         {v.tripType === "sightseeing" && (
-                          <Field label="Choose your plan">
+                          <Field label="Choose a package">
                             <div className="grid gap-2.5 sm:grid-cols-2">
                               {[
-                                { id: "classic", t: "Classic Lonavala Day", d: "All 9 places · 4–5 hrs" },
-                                { id: "custom", t: "Pick my own places", d: "Only what you love" },
+                                ...packages.map((p) => ({ id: p.id, t: p.name, d: `${p.duration} · ${stopCount(p)} places · from ${inr(p.price.sedan)}` })),
+                                { id: "custom", t: "Pick my own places", d: "Only what you love · we'll quote it" },
                               ].map((o) => (
                                 <button
                                   key={o.id}
                                   type="button"
                                   onClick={() => {
                                     setValue("plan", o.id as Booking["plan"]);
+                                    // drop add-ons the new package already covers
+                                    setValue("extras", getValues("extras").filter((s) => !includedExtras(o.id).includes(s)));
                                     clearErrors("places");
                                   }}
                                   className={cn(
@@ -300,7 +305,7 @@ export function BookingForm() {
                             name="extras"
                             render={({ field }) => (
                               <div className="flex flex-wrap gap-2">
-                                {extras.map((e) => {
+                                {extras.filter((e) => !inPackage.includes(e.slug)).map((e) => {
                                   const on = field.value.includes(e.slug);
                                   return (
                                     <Chip
@@ -318,6 +323,11 @@ export function BookingForm() {
                               </div>
                             )}
                           />
+                          {inPackage.length > 0 && (
+                            <p className="mt-2.5 text-xs text-ink/50">
+                              Already in your package: {inPackage.map(extraName).join(", ")}
+                            </p>
+                          )}
                         </Field>
                       </motion.div>
                     )}
@@ -520,7 +530,12 @@ export function BookingForm() {
           <p className="eyebrow text-marigold-300">Your trip so far</p>
           <dl className="relative mt-6 space-y-4 text-sm">
             <SummaryRow label="Trip" value={tripLabel(v.tripType)} />
-            {v.tripType === "sightseeing" && <SummaryRow label="Plan" value={v.plan === "classic" ? "Classic Day — all 9 places" : `${v.places.length} place${v.places.length === 1 ? "" : "s"} chosen`} />}
+            {v.tripType === "sightseeing" && (
+              <SummaryRow
+                label={v.plan === "custom" ? "Plan" : "Package"}
+                value={getPackage(v.plan)?.name ?? `${v.places.length} place${v.places.length === 1 ? "" : "s"} chosen`}
+              />
+            )}
             {v.extras.length > 0 && <SummaryRow label="Extras" value={v.extras.map(extraName).join(", ")} />}
             {v.tripType === "airport" && v.airport && <SummaryRow label={v.airportDirection === "pickup" ? "From" : "To"} value={v.airport} />}
             <SummaryRow label="Pickup" value={v.pickup} />
@@ -528,10 +543,13 @@ export function BookingForm() {
             <SummaryRow label="Date" value={v.date ? new Date(v.date + "T00:00:00").toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : ""} />
             <SummaryRow label="Guests" value={String(v.passengers)} />
             <SummaryRow label="Vehicle" value={v.vehicle === "Help me choose" ? `${fleet.find((f) => f.id === suggested.id)?.name} (suggested)` : v.vehicle} />
+            {v.tripType === "sightseeing" && getPackage(v.plan) && (
+              <SummaryRow label="Package price" value={packageFare(v) || "On request for this vehicle"} />
+            )}
           </dl>
           <div className="relative mt-7 flex items-center gap-3 rounded-2xl bg-white/5 p-4 text-xs text-cream/70">
             <CarFront className="h-8 w-8 shrink-0 text-marigold-400" strokeWidth={1.4} />
-            Fuel, driver allowance & AC included. Free pickup in Lonavala & Khandala.
+            Advance booking available. We confirm the fare and vehicle with you on call or WhatsApp before the trip.
           </div>
         </div>
       </aside>

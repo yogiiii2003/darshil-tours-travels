@@ -8,6 +8,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { TripType } from "@/lib/booking";
+import { packagesFrom } from "@/data/packages";
 
 export type Service = {
   id: string;
@@ -24,10 +25,10 @@ export const services: Service[] = [
   {
     id: "sightseeing",
     title: "Local Sightseeing",
-    short: "All 9 classic Lonavala–Khandala places in 4–5 hours — or your own custom list.",
+    short: `Five Lonavala–Khandala sightseeing packages from ${packagesFrom}, or your own custom list.`,
     description:
-      "Our Classic Lonavala Day covers all 9 favourite spots in 4–5 relaxed hours. Want only viewpoints, only family spots, or a few extra places? We shape the plan around you.",
-    points: ["All 9 places in 4–5 hrs", "Free pickup anywhere in Lonavala & Khandala", "Driver doubles as your local guide", "Fully customisable route"],
+      "Choose from five packages, from a 5-hour Lonavala loop to a relaxed 2-day tour with Lohagad Fort, Bhaja Caves and Pawna Lake. Want only viewpoints, only family spots, or a few extra places? We shape the plan around you.",
+    points: ["5 packages, from 5 hours to 2 days", "Toll & parking included", "Driver doubles as your local guide", "Fully customisable route"],
     icon: MountainSnow,
     trip: "sightseeing",
     accent: "from-emerald-400/30 to-teal-500/10",

@@ -6,21 +6,26 @@ import { Reveal, Stagger, StaggerItem } from "@/components/ui/Motion";
 import { Photo } from "@/components/ui/Photo";
 import { Button } from "@/components/ui/Button";
 import { TLink } from "@/components/ui/TLink";
-import { bookingHref } from "@/lib/utils";
+import { bookingHref, cn } from "@/lib/utils";
 import { JourneyLine } from "@/components/home/JourneyLine";
 
-/* ---------------- Beyond the classic nine ---------------- */
+/* ---------------- Nearby places (caves, forts, lakes) ---------------- */
 export function Extras() {
   const withPhoto = extras.filter((e) => e.image);
   const noPhoto = extras.filter((e) => !e.image);
+  // lg = 6 columns: first photo card is 2×2, every other card 2 wide. Widen the last card if a row would be left short.
+  const lgCells = 4 + 2 * (withPhoto.length - 1) + 2 * noPhoto.length;
+  const lgLast = lgCells % 6 === 4 ? "lg:col-span-4" : lgCells % 6 === 2 ? "lg:col-span-6" : "lg:col-span-2";
+  // sm = 2 columns: first photo card full width, others 1 column each
+  const smLast = (withPhoto.length - 1 + noPhoto.length) % 2 ? "sm:col-span-2" : "";
   return (
     <section className="relative py-24 sm:py-32" id="beyond">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading
             eyebrow="Want more?"
-            title={"Go beyond\nthe *classic nine.*"}
-            intro="Ancient caves, hill forts, lakeside sunsets and roaring waterfalls — add any of these to your day. Extra charge depends on distance."
+            title={"Go further,\n*see more.*"}
+            intro="Ancient caves, hill forts, lakeside sunsets and roaring waterfalls. Many are part of our bigger packages, or add any of them to your own plan at an extra charge based on distance."
           />
           <Button href={bookingHref({ trip: "custom" })} variant="outline">
             Add to my trip
@@ -48,7 +53,7 @@ export function Extras() {
             </StaggerItem>
           ))}
           {noPhoto.map((e, i) => (
-            <StaggerItem key={e.slug} className={i === noPhoto.length - 1 && noPhoto.length % 2 ? "sm:col-span-2 lg:col-span-2" : "lg:col-span-2"}>
+            <StaggerItem key={e.slug} className={i === noPhoto.length - 1 ? cn(smLast, lgLast) : "lg:col-span-2"}>
               <TLink
                 href={bookingHref({ trip: "sightseeing", plan: "custom", extras: e.slug })}
                 className="group flex h-full min-h-[200px] flex-col justify-between rounded-[28px] border border-forest-900/10 bg-white p-6 transition hover:-translate-y-1 hover:shadow-[0_20px_50px_-30px_rgba(16,57,42,0.6)]"

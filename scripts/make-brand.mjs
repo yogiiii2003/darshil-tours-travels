@@ -7,7 +7,7 @@
  *   public/brand/logo-nav-{320,640}.webp                    scene + "Darshil" + "TOURS TRAVELS" (for the menu bar)
  *   public/favicon.ico, public/icon-32.png, public/icon-192.png, public/icon-512.png, public/apple-touch-icon.png
  *
- * The crop boxes below are for the current logo (1672×941). If the logo artwork changes, adjust them.
+ * The crop boxes below are for the current logo (1672×941, with "LONAVALA" at the bottom). If the logo artwork changes, adjust them.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -19,8 +19,8 @@ const SRC = path.join(ROOT, "assets/brand/logo.png");
 const OUT = path.join(ROOT, "public/brand");
 fs.mkdirSync(OUT, { recursive: true });
 
-const NAV_CROP = { left: 40, top: 92, width: 1560, height: 698 }; // drops the small tagline + swoosh
-const D_SEARCH = { left: 120, top: 400, width: 480, height: 360 }; // where the script "D" lives
+const NAV_CROP = { left: 44, top: 30, width: 1576, height: 684 }; // drops the small tagline, swoosh and "LONAVALA" (unreadable at menu-bar size)
+const D_SEARCH = { left: 170, top: 410, width: 410, height: 262 }; // where the script "D" lives
 const NAVY = "#14265c";
 const SUN = "#f7a823";
 

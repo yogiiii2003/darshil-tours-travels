@@ -8,7 +8,7 @@ import { Photo } from "@/components/ui/Photo";
 import { SectionHeading } from "@/components/ui/Bits";
 import { TLink } from "@/components/ui/TLink";
 
-/** Desktop: pinned horizontal journey through the 9 places. Mobile: swipeable cards. */
+/** Desktop: pinned horizontal journey through the sightseeing places. Mobile: swipeable cards. */
 export function PlacesScroller() {
   const section = useRef<HTMLElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -65,9 +65,9 @@ export function PlacesScroller() {
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <SectionHeading
               dark
-              eyebrow="The Classic Lonavala Day"
-              title={"9 places.\nOne *unforgettable* day."}
-              intro="Lakes, waterfalls, cliff-top viewpoints, a marble temple and strawberry cream — all in about 4–5 hours."
+              eyebrow="Lonavala's favourite places"
+              title={"The places\nyou'll *fall for.*"}
+              intro="Lakes, waterfalls, cliff-top viewpoints, a marble temple and strawberry cream. Tap a place to see what makes it special."
             />
             <p className="hidden text-sm text-cream/50 lg:block">Keep scrolling →</p>
           </div>
@@ -110,10 +110,10 @@ export function PlacesScroller() {
             {/* closing card */}
             <div data-card className="flex h-[440px] w-[78vw] max-w-[360px] shrink-0 snap-start flex-col justify-between rounded-[30px] border border-white/15 p-8 sm:h-[500px] lg:h-[56vh] lg:max-h-[560px] lg:w-[400px] lg:max-w-none">
               <p className="font-display text-4xl leading-tight">
-                All 9, in <span className="italic text-marigold-400">4–5 hours.</span>
+                See them all, <span className="italic text-marigold-400">your way.</span>
               </p>
               <div>
-                <p className="text-cream/70">Or pick only the ones you love — every plan is customisable.</p>
+                <p className="text-cream/70">Choose a ready-made package, or pick only the ones you love.</p>
                 <TLink href="/sightseeing/#builder" className="mt-6 inline-flex h-12 items-center gap-2 rounded-full bg-marigold-500 px-6 font-semibold text-forest-950 transition hover:bg-marigold-400">
                   Build my day <ArrowUpRight className="h-4 w-4" />
                 </TLink>

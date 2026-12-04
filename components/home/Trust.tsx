@@ -1,6 +1,7 @@
-import { Sparkles, MapPinned, Languages, Fuel, BusFront, Globe2, Clock3, Route, MessageCircle, PhoneCall, Smile, Star, CarFront } from "lucide-react";
+import { Sparkles, MapPinned, Languages, Receipt, BusFront, Globe2, Clock3, Route, MessageCircle, PhoneCall, Smile, Star, CalendarCheck, Layers } from "lucide-react";
 import { business, links } from "@/config/business";
 import { reviews } from "@/data/reviews";
+import { packages, stopCount } from "@/data/packages";
 import { SectionHeading, WhatsAppIcon } from "@/components/ui/Bits";
 import { Counter, Reveal, Stagger, StaggerItem } from "@/components/ui/Motion";
 import { Photo } from "@/components/ui/Photo";
@@ -8,10 +9,10 @@ import { Button } from "@/components/ui/Button";
 import { DrawLine } from "@/components/home/DrawLine";
 
 const usps = [
-  { icon: MapPinned, title: "All 9 places in 4–5 hours", text: "A tight, well-planned loop — more views, less waiting in traffic." },
+  { icon: MapPinned, title: `${packages.length} ready-made packages`, text: "From a 5-hour Lonavala loop to a relaxed 2-day tour, with clear prices for every vehicle." },
   { icon: Languages, title: "Drivers who double as guides", text: `${business.driverLanguages.join(" & ")} speaking locals who know the stories, the chai stops and the shortcuts.` },
-  { icon: Fuel, title: "Fuel, driver & AC included", text: "No surprise add-ons. Only toll or parking, if your route has any." },
-  { icon: CarFront, title: "Free pickup", text: "From any hotel, villa, resort or the station in Lonavala & Khandala." },
+  { icon: Receipt, title: "Toll & parking included", text: "Our sightseeing package prices already cover toll and parking. Anything extra is made clear before you go." },
+  { icon: CalendarCheck, title: "Advance booking available", text: "Plan ahead and lock in your car and driver for the date. Short notice works too when a vehicle is free." },
   { icon: BusFront, title: "Sedan to AC bus", text: "The right vehicle for two people or a whole wedding party." },
   { icon: Globe2, title: "Lonavala to all of India", text: "Tirupati, Bengaluru, Goa, Shirdi — we've done the long roads." },
 ];
@@ -35,7 +36,7 @@ export function WhyUs() {
                   <span className="italic">your way.</span>
                 </p>
                 <p className="mt-4 max-w-xs text-forest-950/75">
-                  Start with our Classic Lonavala Day or build your own: stay longer, skip a stop, add Karla Caves or Lohagad. Tell us what you love and we&apos;ll plan around you.
+                  Pick one of our sightseeing packages or build your own: stay longer, skip a stop, add Karla Caves or Lohagad. Tell us what you love and we&apos;ll plan around you.
                 </p>
               </div>
             </div>
@@ -62,8 +63,8 @@ export function WhyUs() {
             {[
               { v: business.tripsCompleted, l: "Happy trips & counting", icon: Route },
               { v: "24×7", l: "Pickups, any hour", icon: Clock3 },
-              { v: "9", l: "Places in one day", icon: MapPinned },
-              { v: "₹0", l: "Pickup charge in Lonavala", icon: CarFront },
+              { v: String(packages.length), l: "Sightseeing packages", icon: Layers },
+              { v: String(Math.max(...packages.filter((p) => !p.days).map(stopCount))), l: "Places in one day", icon: MapPinned },
             ].map(({ v, l, icon: Icon }, i) => (
               <div key={l} className={`flex flex-col gap-2 p-7 sm:p-9 ${i % 2 ? "" : "border-r border-white/10"} ${i < 2 ? "border-b border-white/10 md:border-b-0" : ""} ${i === 1 ? "md:border-r" : ""}`}>
                 <Icon className="h-5 w-5 text-marigold-400" />

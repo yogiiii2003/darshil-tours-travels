@@ -1,19 +1,23 @@
+import { getPackage, priceFor } from "@/data/packages";
+
+const full = getPackage("full")!;
+
 export const faqs = [
   {
     q: "What's included in the fare?",
-    a: "Fuel, driver allowance and AC are included. Toll and parking (if any on your route), entry tickets, boating and food are paid separately.",
+    a: "Our sightseeing package prices are per vehicle and include fuel, the driver, AC, toll and parking. Entry tickets, boating and food are paid separately, and any extra requirement is charged extra. For transfers and outstation trips, toll and parking are extra.",
   },
   {
     q: "How long does the Lonavala sightseeing tour take?",
-    a: "Our Classic Lonavala Day covers all 9 places in about 4–5 hours. You can also pick only the places you want — the plan is fully customisable.",
+    a: "Our packages run from 5 hours (Full Sightseeing, 10 places) to 8 hours (Super Deluxe, 13 places), plus a 2-day Premium Deluxe tour. You can also pick only the places you want.",
   },
   {
-    q: "Is pickup free?",
-    a: "Yes — pickup is free from anywhere in Lonavala and Khandala: your hotel, villa, resort or the railway station.",
+    q: "How much does Lonavala sightseeing cost?",
+    a: `Our Full Sightseeing package (5 hours) is ${priceFor(full, "sedan")} for a Sedan (any 5-seater car), ${priceFor(full, "suv")} for an SUV (any 7-seater, like Ertiga or Innova Crysta) and ${priceFor(full, "bus")} for a 14, 17 or 20-seater bus. Prices are per vehicle, with toll and parking included. See all five packages on the Sightseeing page.`,
   },
   {
     q: "Can I add places like Karla Caves, Lohagad or Pawna Lake?",
-    a: "Absolutely. Places outside the classic route are added at an extra charge depending on distance — just mention them while booking.",
+    a: "Yes. Karla or Bhaja Caves are in our Deluxe package, and Lohagad Fort, Bhaja Caves and Pawna Lake are in the Lohagad, Super Deluxe and Premium Deluxe packages. You can also add places to your own plan at an extra charge depending on distance.",
   },
   {
     q: "Do you do airport and station transfers?",
@@ -24,8 +28,8 @@ export const faqs = [
     a: "Yes — anywhere in India, one way or round trip. We've recently driven a group of 17 in an AC bus from Lonavala to Tirupati and Bengaluru.",
   },
   {
-    q: "How early should I book?",
-    a: "A day before is usually fine, subject to availability. For weekends, holidays and the monsoon season, book a little earlier.",
+    q: "Can I book in advance?",
+    a: "Yes, advance booking is available, and it's the best way to get the vehicle you want. A day before is usually fine, subject to availability. For weekends, holidays and the monsoon season, book a little earlier.",
   },
   {
     q: "What if my plans change?",
@@ -33,7 +37,7 @@ export const faqs = [
   },
   {
     q: "Are extra hours or kilometres charged?",
-    a: "If the trip goes beyond the planned time or distance, extra hour / extra km charges apply. Your driver will tell you before anything is added.",
+    a: "If the trip runs past the package time, extra hours or waiting are charged at ₹250–500 per hour. Any extra requirement is charged extra, and your driver will tell you before anything is added.",
   },
   {
     q: "Which languages do your drivers speak?",

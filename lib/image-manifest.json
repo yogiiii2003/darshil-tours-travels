@@ -26,15 +26,6 @@
     "ratio": 1.9104,
     "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAwAgCdASoYAA0AA4BaJZwAAp2olF0w/crpQAD5aBhtp19hQ+jUNf9Zuw7mw4NL3sA1MJAUoJio9AAA"
   },
-  "nearby/lions-point": {
-    "widths": [
-      480,
-      960,
-      1600
-    ],
-    "ratio": 1.3333,
-    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoYABIAPu1mq02ppaQiMAgBMB2JZQDGfCHWrQhbf6wA96XgSzMJfW/WJ0eF5N5Hh3EDQ0E54cHznkjxR1ywueOuW3AAAA=="
-  },
   "nearby/lohagad-fort": {
     "widths": [
       480,
@@ -62,6 +53,15 @@
     "ratio": 1.3333,
     "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABwAwCdASoYABIAPu1gqE2tJSOvMAgB4B2JZwAAW8zaoFOgQngA/u/q48kcfxYa5XvqjPV2r1snXj9PbPDwvw3jFw6vhQAA"
   },
+  "places/dinosaur-park": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.3333,
+    "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACQBACdASoYABIAPu1cqE2ppKOiN/VYATAdiWMAACSZLV7gRBjyMc4emvCTggAA/r+o6E1l2YL17hfU4uMp73dVQhEf72QkXm4oi+e8lTzDuC1vxfzlQXw0YzUEZzCb14W8XAAA"
+  },
   "places/khandala-lake": {
     "widths": [
       480,
@@ -70,6 +70,15 @@
     ],
     "ratio": 1.7778,
     "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAwAgCdASoYAA4AA4BaJZwAAubQVeQv/yabxAD+31uUCfsuVhx7iTHC1L7ZeYHxZYvyqrzJsAA="
+  },
+  "places/lions-point": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.5622,
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAADwAwCdASoYAA8APu1iqU2ppaOiMAgBMB2JYgCdABuCI1N1VM9TJdBYAPcpnoI8x4fwewFIbM9+j82whfseb6CT0XCKvKgA"
   },
   "places/lonavala-lake": {
     "widths": [

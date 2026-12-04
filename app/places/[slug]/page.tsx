@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CalendarDays, Clock3, Lightbulb, Sparkles, UsersRound, Check } from "lucide-react";
-import { places, getPlace } from "@/data/places";
+import { places, getPlace, routePlaces } from "@/data/places";
+import { packagesWithPlace, priceFor } from "@/data/packages";
 import { business } from "@/config/business";
 import { PageHero } from "@/components/sections/PageHero";
 import { Photo } from "@/components/ui/Photo";
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${p.name}, Lonavala — ${p.tagline}`,
     alternates: { canonical: `/places/${p.slug}/` },
-    description: `${p.short} Visit ${p.name} on our Classic Lonavala Day sightseeing tour — free pickup and a local driver-guide.`,
+    description: `${p.short} Visit ${p.name} with our Lonavala sightseeing packages — experienced local driver, toll & parking included.`,
     openGraph: { images: [`/images/${p.image}-960.webp`] },
   };
 }
@@ -30,6 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function PlacePage({ params }: { params: Promise<{ slug: string }> }) {
   const p = getPlace((await params).slug);
   if (!p) notFound();
+  const inPackages = packagesWithPlace(p.slug);
   const idx = places.findIndex((x) => x.slug === p.slug);
   const prev = places[(idx - 1 + places.length) % places.length];
   const next = places[(idx + 1) % places.length];
@@ -42,7 +44,7 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
   return (
     <>
       <PageHero
-        eyebrow={`Stop ${p.order} of 9 · ${p.kind}`}
+        eyebrow={`${p.map ? `Stop ${p.order} of ${routePlaces.length}` : p.area} · ${p.kind}`}
         title={`${p.name.split(" ").slice(0, -1).join(" ")} *${p.name.split(" ").slice(-1)[0]}*`.trim()}
         intro={p.short}
         image={p.image}
@@ -52,10 +54,12 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
         ]}
       >
         <div className="flex flex-wrap gap-3">
-          <Button href={bookingHref({ trip: "sightseeing", plan: "classic" })} size="lg">
-            Book the Classic Day
-          </Button>
-          <Button href={bookingHref({ trip: "sightseeing", plan: "custom", places: p.slug })} variant="glass" size="lg">
+          {inPackages.length > 0 && (
+            <Button href={bookingHref({ trip: "sightseeing", plan: inPackages[0].id })} size="lg">
+              Book {inPackages[0].name}
+            </Button>
+          )}
+          <Button href={bookingHref({ trip: "sightseeing", plan: "custom", places: p.slug })} variant={inPackages.length ? "glass" : "primary"} size="lg">
             Just this place
           </Button>
         </div>
@@ -117,19 +121,38 @@ export default async function PlacePage({ params }: { params: Promise<{ slug: st
             </Reveal>
             <Reveal delay={0.1}>
               <div className="rounded-[30px] border border-forest-900/10 bg-white p-7">
-                <p className="text-sm font-semibold uppercase tracking-wider text-marigold-700">Included in the Classic Day</p>
-                <ul className="mt-4 space-y-2 text-sm text-ink/70">
-                  {["All 9 places in 4–5 hours", "Free pickup in Lonavala & Khandala", "Fuel, driver allowance & AC", `${business.driverLanguages.join(" & ")} speaking driver-guide`, "Fully customisable"].map((t) => (
+                <p className="text-sm font-semibold uppercase tracking-wider text-marigold-700">
+                  {inPackages.length ? `In ${inPackages.length} of our packages` : "Not in a standard package"}
+                </p>
+                {inPackages.length > 0 ? (
+                  <ul className="mt-4 space-y-2.5">
+                    {inPackages.map((pk) => (
+                      <li key={pk.id}>
+                        <TLink
+                          href={bookingHref({ trip: "sightseeing", plan: pk.id })}
+                          className="group flex items-center justify-between gap-3 rounded-2xl border border-forest-900/10 px-4 py-3 transition hover:border-marigold-500 hover:bg-marigold-500/5"
+                        >
+                          <span className="min-w-0">
+                            <span className="block font-semibold text-forest-900">{pk.name}</span>
+                            <span className="text-xs text-ink/50">{pk.duration}</span>
+                          </span>
+                          <span className="shrink-0 text-right text-xs text-ink/50">
+                            from <span className="block font-display text-xl text-forest-900">{priceFor(pk, "sedan")}</span>
+                          </span>
+                        </TLink>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="mt-3 text-sm text-ink/65">Add {p.name} to a custom plan: tell us your other places and we&apos;ll quote it.</p>
+                )}
+                <ul className="mt-5 space-y-2 text-sm text-ink/70">
+                  {["Toll & parking included in packages", `${business.driverLanguages.join(" & ")} speaking local driver`, "Advance booking available"].map((t) => (
                     <li key={t} className="flex gap-2">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-forest-500" /> {t}
                     </li>
                   ))}
                 </ul>
-                {business.startingPrice && (
-                  <p className="mt-6 text-sm text-ink/60">
-                    Starting from <span className="font-display text-3xl text-forest-900">₹{business.startingPrice}</span>
-                  </p>
-                )}
               </div>
             </Reveal>
           </aside>

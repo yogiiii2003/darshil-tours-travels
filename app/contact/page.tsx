@@ -10,7 +10,7 @@ import { business, fullAddress, links } from "@/config/business";
 export const metadata: Metadata = {
   alternates: { canonical: "/contact/" },
   title: "Contact & Book a Ride",
-  description: `Book Lonavala sightseeing, airport transfers and outstation trips with ${business.name}. Call or WhatsApp ${business.phoneDisplay} — ${business.hours}. Free pickup in Lonavala.`,
+  description: `Book Lonavala sightseeing, airport transfers and outstation trips with ${business.name}. Call or WhatsApp ${business.phoneDisplay} — ${business.hours}. Advance booking available.`,
 };
 
 export default function ContactPage() {

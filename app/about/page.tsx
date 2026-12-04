@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Heart, Clock3, Fuel, Compass, Phone } from "lucide-react";
+import { Heart, Clock3, Receipt, Compass, Phone } from "lucide-react";
 import { business, links } from "@/config/business";
 import { PageHero } from "@/components/sections/PageHero";
 import { SectionHeading, WhatsAppIcon } from "@/components/ui/Bits";
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 const values = [
-  { icon: Fuel, title: "Honest fares", text: "Fuel, driver allowance and AC are included. Toll and parking are the only extras, and we confirm the fare with you before the trip." },
+  { icon: Receipt, title: "Honest fares", text: "Clear per-vehicle package prices with toll and parking included. We confirm the fare and vehicle with you before the trip." },
   { icon: Compass, title: "Local know-how", text: "We live here. We know when the mist rolls in, where the queues are, and which chai stall is worth the stop." },
   { icon: Clock3, title: "Always on", text: "Sunrise drives, late-night airport runs, last-minute plans — we're reachable 24×7." },
   { icon: Heart, title: "Your pace", text: "Every plan bends around you: stop longer, skip a place, add a fort. It's your day." },
@@ -56,7 +56,7 @@ export default function AboutPage() {
             </Reveal>
             <Reveal delay={0.15}>
               <p className="mt-5 text-lg leading-relaxed text-ink/70">
-                Today we run sightseeing days, airport and station transfers, and long road trips — from the Classic Lonavala Day to a 17-person AC bus pilgrimage to Tirupati and Bengaluru. Our drivers speak {business.driverLanguages.join(" and ")}, double as guides, and treat every guest like family.
+                Today we run sightseeing days, airport and station transfers, and long road trips — from 5-hour Lonavala sightseeing packages to a 17-person AC bus pilgrimage to Tirupati and Bengaluru. Our drivers speak {business.driverLanguages.join(" and ")}, double as guides, and treat every guest like family.
               </p>
             </Reveal>
             <Reveal delay={0.2}>
@@ -98,7 +98,7 @@ export default function AboutPage() {
 /** "Meet the founder" — photo at assets/photos/team/owner.jpg, name in config/business.ts */
 function Founder() {
   const firstName = business.ownerName.split(" ")[0];
-  const chips = [`${business.tripsCompleted} trips`, "Free pickup in Lonavala", business.hours];
+  const chips = [`${business.tripsCompleted} trips`, "Advance booking available", business.hours];
   return (
     <section id="founder" className="grain relative overflow-hidden bg-forest-950 py-24 text-cream sm:py-32">
       <div className="pointer-events-none absolute -right-40 top-10 h-[420px] w-[420px] rounded-full bg-marigold-500/10 blur-3xl" aria-hidden />
