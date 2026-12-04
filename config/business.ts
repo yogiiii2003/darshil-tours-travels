@@ -51,7 +51,7 @@ export const business = {
   driverLanguages: ["Hindi", "Marathi"],
 
   /** Your live website address, e.g. "https://darshil-tours.netlify.app" (used for Google + link previews) */
-  siteUrl: "https://example.com",
+  siteUrl: "https://darshil-tours.netlify.app",
   /** Google Search Console → "HTML tag" verification: paste ONLY the content="…" value here, e.g. "AbC123…" */
   googleVerification: "",
 
