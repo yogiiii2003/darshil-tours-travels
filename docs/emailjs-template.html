@@ -1,0 +1,44 @@
+<div style="margin:0;padding:24px 12px;background:#f3efe6;font-family:Arial,Helvetica,sans-serif;color:#1d2a24;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:18px;overflow:hidden;border:1px solid #e4ddcc;">
+    <tr>
+      <td style="background:#0b2a1e;padding:22px 26px;">
+        <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#f6a823;font-weight:bold;">New booking request</div>
+        <div style="margin-top:6px;font-size:22px;color:#fdf8ec;font-weight:bold;">{{trip_type}} · {{travel_date}}</div>
+        <div style="margin-top:4px;font-size:14px;color:#b9c9bf;">from {{customer_name}} · {{passengers}} passenger(s)</div>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:20px 26px 6px;">
+        <a href="{{customer_whatsapp}}" style="display:inline-block;background:#25D366;color:#ffffff;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 18px;border-radius:999px;margin:0 8px 8px 0;">WhatsApp {{customer_name}}</a>
+        <a href="{{customer_call}}" style="display:inline-block;background:#f6a823;color:#0b2a1e;text-decoration:none;font-weight:bold;font-size:15px;padding:12px 18px;border-radius:999px;margin:0 0 8px 0;">Call {{customer_phone}}</a>
+        <div style="font-size:13px;color:#6b7a72;">Prefers: <b>{{contact_via}}</b></div>
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:10px 26px 4px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Trip</td><td style="padding:9px 0;vertical-align:top;"><b>{{trip_type}}</b></td></tr></table>
+          {{#plan}}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Plan</td><td style="padding:9px 0;vertical-align:top;">{{plan}}</td></tr></table>{{/plan}}
+          {{#places}}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Places</td><td style="padding:9px 0;vertical-align:top;">{{places}}</td></tr></table>{{/places}}
+          {{#extras}}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Extra places</td><td style="padding:9px 0;vertical-align:top;">{{extras}}</td></tr></table>{{/extras}}
+          {{#airport}}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Airport</td><td style="padding:9px 0;vertical-align:top;">{{airport}}</td></tr></table>{{/airport}}
+          {{#flight}}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Flight / train no.</td><td style="padding:9px 0;vertical-align:top;">{{flight}}</td></tr></table>{{/flight}}
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Pickup</td><td style="padding:9px 0;vertical-align:top;">{{pickup}}</td></tr></table>
+          {{#drop}}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Drop</td><td style="padding:9px 0;vertical-align:top;">{{drop}}</td></tr></table>{{/drop}}
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Date &amp; time</td><td style="padding:9px 0;vertical-align:top;">{{travel_date}}</td></tr></table>
+          {{#return_date}}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Return</td><td style="padding:9px 0;vertical-align:top;">{{return_date}}</td></tr></table>{{/return_date}}
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Passengers</td><td style="padding:9px 0;vertical-align:top;">{{passengers}}</td></tr></table>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Vehicle</td><td style="padding:9px 0;vertical-align:top;">{{vehicle}}</td></tr></table>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Name</td><td style="padding:9px 0;vertical-align:top;">{{customer_name}}</td></tr></table>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Mobile</td><td style="padding:9px 0;vertical-align:top;">{{customer_phone}}</td></tr></table>
+          {{#customer_email}}<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.45;border-bottom:1px solid #efe9dc;"><tr><td style="padding:9px 0;color:#6b7a72;width:38%;vertical-align:top;">Email</td><td style="padding:9px 0;vertical-align:top;">{{customer_email}}</td></tr></table>{{/customer_email}}
+          {{#notes}}<div style="margin-top:16px;background:#fbf4e2;border-left:4px solid #f6a823;border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.5;"><div style="font-size:12px;letter-spacing:1px;text-transform:uppercase;color:#a36a06;font-weight:bold;margin-bottom:4px;">Customer's note</div>{{notes}}</div>{{/notes}}
+      </td>
+    </tr>
+    <tr>
+      <td style="padding:20px 26px 24px;font-size:12px;color:#8a958f;">
+        Sent from the {{business_name}} website · {{submitted_at}} IST<br />
+        Remember: confirm the booking with the customer on call or WhatsApp.
+      </td>
+    </tr>
+  </table>
+</div>

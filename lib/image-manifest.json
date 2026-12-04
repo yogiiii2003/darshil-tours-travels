@@ -1,0 +1,145 @@
+{
+  "hero/hero": {
+    "widths": [
+      768,
+      1280,
+      1920
+    ],
+    "ratio": 1.3333,
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAAAwBACdASoYABIAPtFUoU2oJKMiN+gBABoJYgDI1DJCVdgo5x4IVb3rq0AA/vTrHzSTW4FI4VwsRGQZLme3nWcZn3rxBJ/uYCpePdAN3bkwf3d8wWfEn4AA"
+  },
+  "nearby/bhaja-caves": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.7778,
+    "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAADQAwCdASoYAA4APu1krU6ppaSiMAgBMB2JYwC+SCHes6pV8ldpGggA/uf5ptdPxqj9vYrbgL7Mp0/JhU2zU+Z5shVdfoO3MMvqtqcAAAA="
+  },
+  "nearby/karla-caves": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.9104,
+    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAAAwAgCdASoYAA0AA4BaJZwAAp2olF0w/crpQAD5aBhtp19hQ+jUNf9Zuw7mw4NL3sA1MJAUoJio9AAA"
+  },
+  "nearby/lions-point": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.3333,
+    "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAABwAwCdASoYABIAPu1mq02ppaQiMAgBMB2JZQDGfCHWrQhbf6wA96XgSzMJfW/WJ0eF5N5Hh3EDQ0E54cHznkjxR1ywueOuW3AAAA=="
+  },
+  "nearby/lohagad-fort": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.5094,
+    "blur": "data:image/webp;base64,UklGRmAAAABXRUJQVlA4IFQAAAAwBACdASoYABAAPu1krU2ppaSiMAgBMB2JYwCdMoAC/LO6BG9vzxAkDYAA1Nmt8praJlKd/a81YepwxdpK/XoUz9D0zuY9cOqkJ3g6acHg5qRAAAA="
+  },
+  "nearby/pawna-lake": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.3333,
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAABQBACdASoYABIAPuVgp02pJaOiMAwBIByJZQDE2BsrO1NfkQQkAF+DOG6AAP6wp4ctRLkAOTdJaM2R5J95AWFFxt3TGflOSu/qb4rZ61xwMrAA"
+  },
+  "places/bhushi-dam": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.3333,
+    "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAABwAwCdASoYABIAPu1gqE2tJSOvMAgB4B2JZwAAW8zaoFOgQngA/u/q48kcfxYa5XvqjPV2r1snXj9PbPDwvw3jFw6vhQAA"
+  },
+  "places/khandala-lake": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.7778,
+    "blur": "data:image/webp;base64,UklGRkIAAABXRUJQVlA4IDYAAAAwAgCdASoYAA4AA4BaJZwAAubQVeQv/yabxAD+31uUCfsuVhx7iTHC1L7ZeYHxZYvyqrzJsAA="
+  },
+  "places/lonavala-lake": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.3333,
+    "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQBACdASoYABIAPu1wr1EppqQiqAqpMB2JQBfOEAAdmqXlTXPrJzDTXS2vgZMeQAD+7U3LjLe2eeP5qNEMg2VqgwnSWl2i2Mqu6SNNfNIGIboU1RkOvJCkR2AYAAAA"
+  },
+  "places/mapro-garden": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.5094,
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoYABAAPu1yrU+pp6QiMAgBMB2JQBdgBDs2HV0Zb4k0CrGAAP5vXcAEYEQV/zeZeOpbmtbdefj5oTJrXzz/snWYwAKMTalci3gYAAAA"
+  },
+  "places/narayani-dham": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.3333,
+    "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwBACdASoYABIAPu1oqk8ppiOiMBgIATAdiUATpfhI/EKSx+NaXMizwjnxMRpN4AAA/lHYGqGVNtUuWxo691wEyr+H3ApWdTzQ6hwRzCMEn3ZaybKkl5wEoL4ymw1UA493dywAAAA="
+  },
+  "places/rajmachi-point": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.4965,
+    "blur": "data:image/webp;base64,UklGRkQAAABXRUJQVlA4IDgAAAAwAgCdASoYABAAA4BaJZwDG9EUntVybuoviAD+tY+gQyTUvR9noC8idfwR3c6Ry3PmjyGcs8yMAA=="
+  },
+  "places/sunset-point": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.7844,
+    "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoYAA0APu1kq04ppaQiMAgBMB2JZgCdAB6GFOibQrFnCAD+w/2wM7qpGOG7ppemEs7J1zLAtDmPzhcWY+EyNA4rDleOoAAA"
+  },
+  "places/tiger-point": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 1.3333,
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAAAwBACdASoYABIAPu1mqk2ppaQiMAgBMB2JZwC/7CHWxfuHr9HHPCxbBSAA/ucKFaoUG20ylwlI0njqSpy8BxC0Y53dgpv27IUixUHOlXPTLAAA"
+  },
+  "places/wax-museum": {
+    "widths": [
+      480,
+      960,
+      1600
+    ],
+    "ratio": 0.75,
+    "blur": "data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBQCdASoYACAAPu1krU4ppaSiKA1RMB2JZgC7MwnGzcXdXb+rJJUrjRcMgnchuW/LV56AAP7x1NQwaJ9sLSzcCbr7Pmz6HNC8gOyoqbz8v3l82se2y+QGOWZjB343jXRVTBgK+aAeuaSlp3HgTXQd7KAWiIaJ5jh9QKAhgAA="
+  },
+  "team/owner": {
+    "widths": [
+      480,
+      720
+    ],
+    "ratio": 0.5844,
+    "blur": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAADQBQCdASoYACkAPt1epU2opaOiNUgBEBuJYwCvDB/M+0h1Tom/D3qOwaQn35+rPVTsxuSR5rSgAP7cNh3Ac0VVBfHLekkg7tkyqgWT/kMwlgV3DP419eDHJV6M6NlxlSstHErtE7XxFE+Vcqsp1w2EJXj6mjBYrmSFqGp7ZQJ6gM31EHupOsAA"
+  }
+}
