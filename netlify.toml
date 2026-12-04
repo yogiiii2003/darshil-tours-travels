@@ -1,0 +1,24 @@
+# Netlify settings: every push to GitHub (main branch) rebuilds and publishes the site.
+# The site is a static export (next.config.ts → output: "export"), so Netlify only has to
+# run the build and publish the `out` folder. No server functions are needed.
+
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Plain static site: skip Netlify's Next.js server runtime (not needed for `output: "export"`)
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+  # EmailJS (booking emails). These 3 values are public by design: they end up in the
+  # website's JavaScript anyway. Change them here if the EmailJS account changes.
+  NEXT_PUBLIC_EMAILJS_SERVICE_ID = "service_vr9s2dl"
+  NEXT_PUBLIC_EMAILJS_TEMPLATE_ID = "template_zwtnk7q"
+  NEXT_PUBLIC_EMAILJS_PUBLIC_KEY = "qr7kQiEFdhndRl8sF"
+
+# Long-term caching only for build files whose names change on every build.
+# (Photos keep their names when replaced, so they use Netlify's default quick re-check.)
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
