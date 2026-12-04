@@ -1,7 +1,10 @@
 # Darshil Tours and Travels — website
 
+🌐 **Live site: https://darshil-tours.netlify.app**
+
 A fast, animated, mobile-first website for a Lonavala tours & travels business.
 Built with Next.js (static export), Tailwind CSS, GSAP, Motion and Lenis.
+Hosted on Netlify (free). To update it: `npm run build`, then drag the `out` folder onto the project's **Deploys** page.
 
 ---
 
